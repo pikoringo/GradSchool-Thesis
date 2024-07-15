@@ -1,0 +1,29 @@
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\0627 IRCArduino Control.exe
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\0627 IRCArduino Control.deps.json
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\0627 IRCArduino Control.runtimeconfig.json
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\0627 IRCArduino Control.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\0627 IRCArduino Control.pdb
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\System.IO.Ports.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\linux-arm\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\linux-arm64\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\linux-x64\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\osx-arm64\native\libSystem.IO.Ports.Native.dylib
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\osx-x64\native\libSystem.IO.Ports.Native.dylib
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.IO.Ports.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.IO.Ports.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.csproj.AssemblyReference.cache
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.AssemblyInfoInputs.cache
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.AssemblyInfo.cs
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.csproj.CoreCompileInputs.cache
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRC.F510D4B3.Up2Date
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\refint\0627 IRCArduino Control.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.pdb
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\0627 IRCArduino Control.genruntimeconfig.cache
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\obj\Debug\net8.0\ref\0627 IRCArduino Control.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\log4net.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\System.Security.Permissions.dll
+C:\Users\Rin\source\repos\0627 IRCArduino Control\0627 IRCArduino Control\bin\Debug\net8.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
