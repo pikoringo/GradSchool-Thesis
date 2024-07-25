@@ -1,0 +1,25 @@
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\071824 ForwardBack Sensor.exe
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\071824 ForwardBack Sensor.deps.json
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\071824 ForwardBack Sensor.runtimeconfig.json
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\071824 ForwardBack Sensor.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\071824 ForwardBack Sensor.pdb
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\System.IO.Ports.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\linux-arm\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\linux-arm64\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\linux-x64\native\libSystem.IO.Ports.Native.so
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\osx-arm64\native\libSystem.IO.Ports.Native.dylib
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\osx-x64\native\libSystem.IO.Ports.Native.dylib
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.IO.Ports.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.IO.Ports.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.csproj.AssemblyReference.cache
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.AssemblyInfoInputs.cache
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.AssemblyInfo.cs
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.csproj.CoreCompileInputs.cache
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.sourcelink.json
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 F.E95D17D1.Up2Date
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\refint\071824 ForwardBack Sensor.dll
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.pdb
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\071824 ForwardBack Sensor.genruntimeconfig.cache
+C:\Users\Rin\Documents\GitHub\GradSchool\071824 ForwardBack Sensor\071824 ForwardBack Sensor\obj\Debug\net8.0\ref\071824 ForwardBack Sensor.dll
