@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("071824 ForwardBack Sensor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e33db5388edef5e96ea947521f9dae862af0ecc5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5729c206ed15959f9ba2a15253c553f080e9f893")]
 [assembly: System.Reflection.AssemblyProductAttribute("071824 ForwardBack Sensor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("071824 ForwardBack Sensor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
