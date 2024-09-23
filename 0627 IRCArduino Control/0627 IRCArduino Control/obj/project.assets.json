@@ -567,11 +567,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Rin\\source\\repos\\0627 IRCArduino Control\\0627 IRCArduino Control\\0627 IRCArduino Control.csproj",
-      "projectName": "0627 IRCArduino Control",
-      "projectPath": "C:\\Users\\Rin\\source\\repos\\0627 IRCArduino Control\\0627 IRCArduino Control\\0627 IRCArduino Control.csproj",
+      "projectUniqueName": "C:\\Users\\Rin\\Documents\\GitHub\\GradSchool\\0627 IRCArduino Control\\0627 IRCArduino Control\\IRC Simulation Control success.csproj",
+      "projectName": "IRC Simulation Control success",
+      "projectPath": "C:\\Users\\Rin\\Documents\\GitHub\\GradSchool\\0627 IRCArduino Control\\0627 IRCArduino Control\\IRC Simulation Control success.csproj",
       "packagesPath": "C:\\Users\\Rin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Rin\\source\\repos\\0627 IRCArduino Control\\0627 IRCArduino Control\\obj\\",
+      "outputPath": "C:\\Users\\Rin\\Documents\\GitHub\\GradSchool\\0627 IRCArduino Control\\0627 IRCArduino Control\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -634,7 +634,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
