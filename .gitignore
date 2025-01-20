@@ -1,0 +1,15 @@
+# Ignore everything by default
+*
+
+# Allow only .cs and .csproj files
+!*.cs
+!*.csproj
+
+# Ensure the .gitignore file itself is not ignored
+!.gitignore
+
+
+# Ignore Visual Studio folders
+.vs/
+bin/
+obj/
