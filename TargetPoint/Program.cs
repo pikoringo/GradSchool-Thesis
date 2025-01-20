@@ -5,6 +5,7 @@
 // The target point is calculated in relation to the midpoint
 // Using 10-20 method, the target point should be 36 degrees from top of head
 // Added arduino and sensor codes, edit condition for when to trigger (11/11/24)
+// Edited the mapping to accommodate taller user (12/26/24)
 // 
 // Not yet accomplished:
 // After moving to target point, if minimal motion within 2 seconds, end effector moves forward
@@ -69,7 +70,6 @@ namespace NasionXYZ
         private static double TargetX = double.NaN;
         private static double TargetA = double.NaN;
         private static double TargetB = double.NaN;
-        private static double lastAngle = double.NaN;
 
         private Thread commThread;
         private bool flagStopRequest = false;
@@ -104,6 +104,7 @@ namespace NasionXYZ
             //arduinoThread = new Thread(new ThreadStart(ArduinoCommunication));
             //arduinoThread.Start();
 
+            //InputXYZFromSerial();
             RunNasionXYZ();
             //MovementChecker();
 
@@ -115,7 +116,8 @@ namespace NasionXYZ
         {
             try
             {
-                tcpClient = new TcpClient("127.0.0.1", 3920);
+                //tcpClient = new TcpClient("127.0.0.1", 3920); //simulation
+                tcpClient = new TcpClient("192.168.3.11", 3920); //cobot
                 stream = tcpClient.GetStream();
                 Console.WriteLine("TCP connection established.");
 
@@ -147,7 +149,14 @@ namespace NasionXYZ
                         obj.ReadPos();
                         //obj.CheckPos();
                     }
-                    Thread.Sleep(1000); // Wait before the next command
+
+                    else
+                    {
+                        SendCommand("ALIVEJOG 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0");
+                    }
+
+
+                    Thread.Sleep(500); // Wait before the next command
                 }
             }
             catch (SocketException ex)
@@ -189,7 +198,9 @@ namespace NasionXYZ
                     double.TryParse(coordinates[2], out z))
                 {
                     Console.WriteLine($"Coordinates set to: X={x}, Y={y}, Z={z}");
-                    //SendCoordinatesToIrc(x, y, z); // Send move command immediately after new input
+                    double filler = 36;
+                    SendCoordinatesToIrc(x, y, z, filler); // Send move command immediately after new input
+                    moving = true;
                 }
                 else
                 {
@@ -207,7 +218,7 @@ namespace NasionXYZ
         {
             while (running)
             {
-                string shapePredictorPath = "C:\\Users\\Rin\\source\\repos\\GradSchool\\XYZsimulation\\shape_predictor_68_face_landmarks.dat";
+                string shapePredictorPath = "C:\\Users\\czary\\source\\repos\\NasionDetection1\\shape_predictor_68_face_landmarks.dat";
 
                 if (!File.Exists(shapePredictorPath))
                 {
@@ -284,7 +295,13 @@ namespace NasionXYZ
                         // Draw a circle at the nasion location
                         //Cv2.Circle(colorMat, nasion, 5, Scalar.Red, -1);
                         Cv2.Circle(colorMat, midpoint, 3, Scalar.Red, -1);
-                      
+                        //Cv2.Circle(colorMat, leftEar, 5, Scalar.Blue, -1);
+                        //Cv2.Circle(colorMat, rightEar, 5, Scalar.Blue, -1);
+
+                        //Console.WriteLine($"Nasion Location: X={nasion3D[0]:F1}, Y={nasion3D[1]:F1}, Z={nasion3D[2]:F1}");
+                        //Console.WriteLine($"Left Ear: ({leftEar.X}, {leftEar.Y}), Right Ear: ({rightEar.X}, {rightEar.Y})");
+                        //Console.WriteLine($"Calculated Midpoint: ({midpoint.X}, {midpoint.Y})");
+
                         //Calculate ear tilt (angle)
                         EarX = rightEar.X - leftEar.X;
                         EarY = rightEar.Y - leftEar.Y;
@@ -292,8 +309,8 @@ namespace NasionXYZ
                         //Console.WriteLine($"Calculated Angle: ({EarAngle})");
 
                         //Target Point Calculation
-                        TargetA = (150) * (Math.Sin(EarAngle)); //changed from 100
-                        TargetB = (150) * (Math.Cos(EarAngle)); //changed from 100
+                        TargetA = (100) * (Math.Sin(EarAngle));
+                        TargetB = (150) * (Math.Cos(EarAngle));
                         if (rightEar.Y > leftEar.Y)
                         {
                             TargetAngle = 36 - (EarAngle * 180 / Math.PI);
@@ -309,7 +326,7 @@ namespace NasionXYZ
 
                         double inRadians = TargetAngle * Math.PI / 180;
                         //Console.WriteLine($"Calculated Angle: ({TargetAngle})");
-                        TargetX = midpoint.X - (TargetB * Math.Tan(inRadians)); 
+                        TargetX = midpoint.X - (TargetB * Math.Tan(inRadians));
                         TargetY = midpoint.Y - TargetB; // Y is negative upwards
                         var Target = new OpenCvSharp.Point(
                             (int)(TargetX),
@@ -324,18 +341,24 @@ namespace NasionXYZ
                         Cv2.Circle(colorMat, Target, 5, Scalar.Blue, -1);
 
                         // Map the coordinates first
-                        double mappedX = Map(Target3D[0], -3.0, 3.0, -50, 550); //-2,3,100,400 (-50,550)
-                        double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 500); //2,-2,200,400
-                        double mappedZ = 0 ; //-4,4,-200,100 (0)
+                        double mappedX = Map(Target3D[0], -3.0, 3.0, 100, 700); //500 center
+                        double mappedY = Map(Target3D[1], 2.0, -2.0, 300, 700); //200 center
+                        //double mappedZ = 0;
+
+                        // Map the coordinates first
+                        //double mappedX = Map(Target3D[0], -3.0, 3.0, -50, 550); //-2,3,100,400
+                        //double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 500); //2,-2,200,400
+                        double mappedZ = 0; //-4,4,-200,100
 
                         // Format the coordinates to iRC XYZ
                         double adjustedX = Math.Round(mappedX, 0);
                         double adjustedY = Math.Round(mappedZ, 0);
                         double adjustedZ = Math.Round(mappedY, 0);
+                        double adjustedAngle = Math.Round(TargetAngle, 0);
 
                         string detectedXYZ = $"CMD Move Cart {adjustedX} {adjustedY} {adjustedZ} 0 0 0 100";
 
-                        //Console.WriteLine(detectedXYZ);
+                        Console.WriteLine(detectedXYZ);
                         //Console.WriteLine($"Nasion XYZ: [X: {nasion3D[0]:0.0}, Y: {nasion3D[1]:0.0}, Z: {nasion3D[2]:0.0}]");
 
                         //Console.WriteLine("mappedY before rounding: " + mappedX);
@@ -348,20 +371,19 @@ namespace NasionXYZ
                             {
                                 if ((adjustedX - lastX) < 5 &&
                                 (adjustedY - lastY) < 5 &&
-                                (adjustedZ - lastZ) < 5 &&
-                                (TargetAngle - lastAngle) < 5)
+                                (adjustedZ - lastZ) < 5)
                                 {
                                     //Console.WriteLine("Same XYZ coordinates as the previous command, skipping move command.");
 
                                     //moving = false;
-                                    
+
                                     MovementChecker(lastMovementTime);
                                     //continue; // Skip sending the command if XYZ coordinates are the same
                                 }
 
                                 else
                                 {
-                                    SendCoordinatesToIrc(adjustedX, adjustedY, adjustedZ, TargetAngle);
+                                    SendCoordinatesToIrc(adjustedX, adjustedY, adjustedZ, adjustedAngle);
                                     lastSendTime = DateTime.Now; // Update the last send time
 
                                     // Update the last sent coordinates
@@ -506,12 +528,14 @@ namespace NasionXYZ
         private static void SendCoordinatesToIrc(double x, double y, double z, double C)
         {
             // Constant ABC values
-            const double A = 90;
-            const double B = 180;
+            const double A = 0;
+            const double B = -180;
             //const double C = 36; //10-20 method
             //double C = TargetAngle;
 
-            string moveCommand = $"CMD Move Cart {x} {y} {z} {A} {B} {C} 0 0 0 100";
+            SendCommand("CMD Active true");
+
+            string moveCommand = $"CMD Move Cart {x} {y} {z} {A} {-C} {B} 0 0 0 40";
             SendCommand(moveCommand);
             //moving = true; // Mark as moving when a move command is sent
             Console.WriteLine(moveCommand);
@@ -750,7 +774,7 @@ namespace NasionXYZ
 
                 robotX = mappedRobotX;
                 robotY = mappedRobotY;
-                robotZ = 0;
+                robotZ = mappedRobotZ;
 
                 //Console.WriteLine($"Robot XYZ: [X: {robotX:0.0}, Y: {robotY:0.0}, Z: {robotZ:0.0}]");
 
@@ -812,7 +836,7 @@ namespace NasionXYZ
                 Console.WriteLine("System is ready.");
             }
             else
-            { 
+            {
                 //Console.WriteLine($"{DateTime.Now} : {lastMovementTime}");
             }
             //add condition here that is moving is false for 3 seconds, ready becomes true

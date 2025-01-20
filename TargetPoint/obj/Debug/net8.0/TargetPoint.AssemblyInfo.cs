@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TargetPoint")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+908cd3722f9742aa51332154f294c807522a50e1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0c54421f72a8e8acabaa50941c7b76367928ece")]
 [assembly: System.Reflection.AssemblyProductAttribute("TargetPoint")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TargetPoint")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
