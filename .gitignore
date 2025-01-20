@@ -1,11 +1,9 @@
 # Ignore everything by default
 *
 
-# Allow only .cs and .csproj files
+# Allow only .cs and .csproj files and gitignore
 !*.cs
 !*.csproj
-
-# Ensure the .gitignore file itself is not ignored
 !.gitignore
 
 
