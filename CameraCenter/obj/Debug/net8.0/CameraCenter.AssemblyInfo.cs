@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CameraCenter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0c54421f72a8e8acabaa50941c7b76367928ece")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09b3bb6323c83f09ac6fbe63a98b7c30f7531f72")]
 [assembly: System.Reflection.AssemblyProductAttribute("CameraCenter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CameraCenter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
