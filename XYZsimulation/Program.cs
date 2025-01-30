@@ -7,8 +7,8 @@
 // Using 10-20 method, the target point should be 36 degrees from top of head
 // Edited the mapping to accommodate taller user 
 // 
-// Not yet accomplished:
-// After moving to target point, if minimal motion within 2 seconds, end effector moves forward
+// January 27, 2025:
+// After moving to target point, if minimal motion within 3 seconds, end effector moves forward
 // If textile sensor is high, robot stops moving
 // Even when not moving, "moving" becomes true after 3 seconds (edit condition)
 // add arduino and senor code, edit condition for when to trigger
