@@ -3,7 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35312.102
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XYZsimulation", "XYZsimulation\XYZsimulation.csproj", "{1C3D73E0-36A9-4EF6-B30D-DE8B5B48D5ED}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XYZsimulation", "XYZsimulation\XYZsimulation.csproj", "{1C3D73E0-36A9-4EF6-B30D-DE8B5B48D5ED}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "withReadLoop", "withReadLoop\withReadLoop.csproj", "{030FB213-0AD2-4C83-95E0-A292E6A5AB83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TargetPoint", "TargetPoint\TargetPoint.csproj", "{6F514C0B-B91C-4EEB-853C-C8F970AE4A1F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CameraCenter", "CameraCenter\CameraCenter.csproj", "{0DF52FF5-BD56-4360-9E64-0B94A054CDEF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +21,18 @@ Global
 		{1C3D73E0-36A9-4EF6-B30D-DE8B5B48D5ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C3D73E0-36A9-4EF6-B30D-DE8B5B48D5ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C3D73E0-36A9-4EF6-B30D-DE8B5B48D5ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{030FB213-0AD2-4C83-95E0-A292E6A5AB83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{030FB213-0AD2-4C83-95E0-A292E6A5AB83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{030FB213-0AD2-4C83-95E0-A292E6A5AB83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{030FB213-0AD2-4C83-95E0-A292E6A5AB83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F514C0B-B91C-4EEB-853C-C8F970AE4A1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F514C0B-B91C-4EEB-853C-C8F970AE4A1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F514C0B-B91C-4EEB-853C-C8F970AE4A1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F514C0B-B91C-4EEB-853C-C8F970AE4A1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DF52FF5-BD56-4360-9E64-0B94A054CDEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DF52FF5-BD56-4360-9E64-0B94A054CDEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DF52FF5-BD56-4360-9E64-0B94A054CDEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DF52FF5-BD56-4360-9E64-0B94A054CDEF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
