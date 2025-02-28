@@ -1,0 +1,7 @@
+# Ignore a specific file
+libDlibDotNetNativeDnn.so
+RS-MEASURE.ipch
+libDlibDotNetNativeDnn.dylib
+OpenCvSharpExtern.dll
+shape_predictor_68_face_landmarks.dat
+libDlibDotNetNativeDnn.so
