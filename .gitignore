@@ -1,6 +1,13 @@
 # Ignore everything by default
 *
 
+# Ignore compiled binaries
+*.dll
+*.so
+*.dylib
+*.dat
+
+
 # Allow only .cs and .csproj files and gitignore
 !*.cs
 !*.csproj
