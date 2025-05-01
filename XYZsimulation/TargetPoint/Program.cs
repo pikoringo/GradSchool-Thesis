@@ -341,13 +341,13 @@ namespace NasionXYZ
                         Cv2.Circle(colorMat, Target, 5, Scalar.Blue, -1);
 
                         // Map the coordinates first
-                        double mappedX = Map(Target3D[0], -3.0, 3.0, 100, 700); //500 center
-                        double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 700); //200 center
+                        //double mappedX = Map(Target3D[0], -3.0, 3.0, 100, 700); //500 center
+                        //double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 700); //200 center
                         //double mappedZ = 0;
 
                         // Map the coordinates first
-                        //double mappedX = Map(Target3D[0], -3.0, 3.0, -50, 550); //-2,3,100,400
-                        //double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 500); //2,-2,200,400
+                        double mappedX = Map(Target3D[0], -3.0, 3.0, -50, 550); //-2,3,100,400
+                        double mappedY = Map(Target3D[1], 2.0, -2.0, 100, 500); //2,-2,200,400
                         double mappedZ = 0; //-4,4,-200,100
 
                         // Format the coordinates to iRC XYZ
@@ -410,7 +410,7 @@ namespace NasionXYZ
                     var robotPixel = ProjectPointToPixel(depthIntrinsics, robot3D);
 
                     Cv2.Circle(colorMat, new OpenCvSharp.Point(pixelCoordinates[0], pixelCoordinates[1]), 5, Scalar.Blue, -1); // Blue circle for (0, 0, 1)
-                    Cv2.Circle(colorMat, new OpenCvSharp.Point(robotPixel[0], robotPixel[1]), 5, Scalar.Green, -1); // Green circle for robot XYZ
+                    //Cv2.Circle(colorMat, new OpenCvSharp.Point(robotPixel[0], robotPixel[1]), 5, Scalar.Green, -1); // Green circle for robot XYZ
 
                     Cv2.ImShow("Color Frame", colorMat);
                     if (Cv2.WaitKey(1) == 27) // Press ESC to exit

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IRC Simulation Control success")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5729c206ed15959f9ba2a15253c553f080e9f893")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bfea3f3ced10b84794db879ddb515cef97ef2d0")]
 [assembly: System.Reflection.AssemblyProductAttribute("IRC Simulation Control success")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IRC Simulation Control success")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

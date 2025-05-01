@@ -53,6 +53,11 @@ class Program
 
         while (buffer.Count >= 7)
         {
+            if (buffer[0] != 0x84)
+            {
+                buffer.RemoveAt(0); // discard until aligned
+                continue;
+            }
             byte[] frame = buffer.GetRange(0, 7).ToArray();
             buffer.RemoveRange(0, 7);
 

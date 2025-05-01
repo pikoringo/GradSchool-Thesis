@@ -11,7 +11,7 @@
 // After moving to target point, if minimal motion within 3 seconds, end effector moves forward
 // If textile sensor is high, robot stops moving
 // Even when not moving, "moving" becomes true after 3 seconds (edit condition)
-// add arduino and senor code, edit condition for when to trigger
+// add arduino and sensor code, edit condition for when to trigger
 //
 
 using System;
@@ -21,6 +21,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.IO.Ports;
+using System.Timers;
 using System.Net;
 using Microsoft.VisualBasic;
 using System.Net.NetworkInformation;
@@ -42,13 +43,14 @@ namespace NasionXYZ
         private static double x = 0.0, y = 0.0, z = 0.0;
         public bool flagConnected = false;
 
-        // Arduino Connection
-        private const string ArduinoPortName = "COM3"; // Replace with your Arduino's serial port name
-        private const int ArduinoBaudRate = 9600; // Should match the baud rate in your Arduino sketch
-        private static SerialPort? arduinoPort;
-        private static Thread? arduinoThread;
+        //For textile sensor
+        private static Thread? sensorThread;
+        private const string SensorPortName = "COM4"; // Replace with your Arduino's serial port name
+        private const int SensorBaudRate = 38400;
+        static SerialPort serialPort;
+        static List<byte> buffer = new List<byte>();
+        static System.Timers.Timer requestTimer;
         private static double zMotion = double.NaN;
-        private static string? previousInData = null;
 
         // Previous readings for XYZ coordinates
         private static double lastX = double.NaN;
@@ -101,9 +103,13 @@ namespace NasionXYZ
             tcpThread = new Thread(new ThreadStart(InitializeTcpConnection));
             tcpThread.Start();
 
+            //Initialize Textile Sensor
+            sensorThread = new Thread(new ThreadStart(TextileSensorCommunication));
+            sensorThread.Start();
+
             // Initialize and start the Arduino thread
-            arduinoThread = new Thread(new ThreadStart(ArduinoCommunication));
-            arduinoThread.Start();
+            //arduinoThread = new Thread(new ThreadStart(ArduinoCommunication));
+            //arduinoThread.Start();
 
             //InputXYZFromSerial();
             RunNasionXYZ();
@@ -465,49 +471,69 @@ namespace NasionXYZ
             return pixel;
         }
 
-        private static void ArduinoCommunication()
+        private static void TextileSensorCommunication()
         {
+            serialPort = new SerialPort(SensorPortName, SensorBaudRate, Parity.None, 8, StopBits.One);
+            serialPort.DataReceived += SerialPort_DataReceived;
+            serialPort.ReadTimeout = 500;
+
             try
             {
-                arduinoPort = new SerialPort(ArduinoPortName, ArduinoBaudRate);
-                arduinoPort.DataReceived += new SerialDataReceivedEventHandler(DataReceivedHandler);
-                arduinoPort.Open();
+                serialPort.Open();
                 Console.WriteLine("Serial port opened.");
 
-                while (running)
-                {
-                    //Thread.Sleep(100); // Small delay to prevent high CPU usage
-                }
-            }
-            catch (UnauthorizedAccessException ex)
-            {
-                Console.WriteLine("Unauthorized access to COM port: " + ex.Message);
-                Console.WriteLine("Please check port availability and permissions.");
+                // Set up timer to send request every 100ms
+                requestTimer = new System.Timers.Timer(100); // in milliseconds
+                requestTimer.Elapsed += SendRequest;
+                requestTimer.Start();
+
+                Console.WriteLine("Started continuous data request...");
+                Console.ReadLine(); // Keep console open
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Serial Port Error: " + ex.Message);
-            }
-            finally
-            {
-                if (arduinoPort != null && arduinoPort.IsOpen)
-                    arduinoPort.Close();
-                Console.WriteLine("Serial port closed.");
+                Console.WriteLine("Error: " + ex.Message);
             }
         }
 
-        private static void DataReceivedHandler(object sender, SerialDataReceivedEventArgs e)
+        private static void SendRequest(object sender, ElapsedEventArgs e)
         {
-            if (arduinoPort != null)
+            if (serialPort.IsOpen)
             {
-                string inData = arduinoPort.ReadLine().Trim(); // Read a line of data from Arduino
-                if (ready) {
-                    // Update current command based on Arduino input
-                    if (inData == "0")
+                byte checksum = (byte)(0x04 + 0x03 + 0x00);
+                byte[] request = new byte[] { 0x04, 0x03, 0x00, checksum };
+                serialPort.Write(request, 0, request.Length);
+            }
+        }
+
+        private static void SerialPort_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            int bytesToRead = serialPort.BytesToRead;
+            byte[] temp = new byte[bytesToRead];
+            serialPort.Read(temp, 0, bytesToRead);
+            buffer.AddRange(temp);
+
+            while (buffer.Count >= 7)
+            {
+                if (buffer[0] != 0x84)
+                {
+                    buffer.RemoveAt(0); // discard until aligned
+                    continue;
+                }
+                byte[] frame = buffer.GetRange(0, 7).ToArray();
+                buffer.RemoveRange(0, 7);
+
+                int value = frame[5] + (frame[6] << 8); // Same as in Python
+                Console.WriteLine($"Value: {value}");
+                //Console.WriteLine($"Raw: {BitConverter.ToString(frame)}  ->  Value: {value}");
+
+                if (ready)
+                {
+                    if (value < 20000)
                     {
                         zMotion = 10;
                     }
-                    else if (inData == "2")
+                    else if (value > 65000)
                     {
                         zMotion = -10;
                     }
@@ -515,18 +541,39 @@ namespace NasionXYZ
                     {
                         zMotion = 0;
                     }
-
                     MoveCartTool(zMotion);
                 }
-                
-                if (inData != previousInData) //add condition that if !moving for 3 seconds, proceed
-                {
-                    Console.WriteLine("Data Received from Arduino: " + inData);
-                    previousInData = inData;
-
-                    
-                }
             }
+
+            //if (arduinoPort != null)
+            //{
+            //    string inData = arduinoPort.ReadLine().Trim(); // Read a line of data from Arduino
+            //    if (ready) {
+            //        // Update current command based on Arduino input
+            //        if (inData == "0")
+            //        {
+            //            zMotion = 10;
+            //        }
+            //        else if (inData == "2")
+            //        {
+            //            zMotion = -10;
+            //        }
+            //        else
+            //        {
+            //            zMotion = 0;
+            //        }
+
+            //        MoveCartTool(zMotion);
+            //    }
+
+            //    if (inData != previousInData) //add condition that if !moving for 3 seconds, proceed
+            //    {
+            //        Console.WriteLine("Data Received from Arduino: " + inData);
+            //        previousInData = inData;
+
+
+            //    }
+            //}
         }
 
         private static void SendCoordinatesToIrc(double x, double y, double z, double C)
@@ -542,7 +589,7 @@ namespace NasionXYZ
             string moveCommand = $"CMD Move Cart {x} {y} {z} {A} {-C} {B} 0 0 0 40";
             SendCommand(moveCommand);
             //moving = true; // Mark as moving when a move command is sent
-            Console.WriteLine(moveCommand);
+            //Console.WriteLine(moveCommand);
             //Console.WriteLine(moving);
 
         }
@@ -840,6 +887,9 @@ namespace NasionXYZ
                 ready = true;
                 moving = true;
                 Console.WriteLine("System is ready.");
+                //TextileSensorCommunication();
+                //sensorThread = new Thread(new ThreadStart(TextileSensorCommunication));
+                //sensorThread.Start();
             }
             else
             {
