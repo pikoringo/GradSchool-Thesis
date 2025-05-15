@@ -12,11 +12,15 @@ class Program
     static void Main(string[] args)
     {
         serialPort = new SerialPort("COM4", 38400, Parity.None, 8, StopBits.One);
+        serialPort.Handshake = Handshake.None;
+
         serialPort.DataReceived += SerialPort_DataReceived;
         serialPort.ReadTimeout = 500;
 
         try
         {
+            serialPort.DtrEnable = true;
+            serialPort.RtsEnable = true;
             serialPort.Open();
             Console.WriteLine("Serial port opened.");
 
@@ -40,6 +44,7 @@ class Program
         {
             byte checksum = (byte)(0x04 + 0x03 + 0x00);
             byte[] request = new byte[] { 0x04, 0x03, 0x00, checksum };
+            //byte[] request = new byte[] { 0x04, 0x03, 0x00, 0x01, 0x08 };
             serialPort.Write(request, 0, request.Length);
         }
     }
@@ -62,8 +67,8 @@ class Program
             buffer.RemoveRange(0, 7);
 
             int value = frame[5] + (frame[6] << 8); // Same as in Python
-            Console.WriteLine($"Value: {value}");
-            //Console.WriteLine($"Raw: {BitConverter.ToString(frame)}  ->  Value: {value}");
+            //Console.WriteLine($"Value: {value}");
+            Console.WriteLine($"Raw: {BitConverter.ToString(frame)}  ->  Value: {value}");
         }
     }
 }

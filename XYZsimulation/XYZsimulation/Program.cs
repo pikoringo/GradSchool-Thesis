@@ -13,6 +13,12 @@
 // Even when not moving, "moving" becomes true after 3 seconds (edit condition)
 // add arduino and sensor code, edit condition for when to trigger
 //
+// May 1, 2025:
+// Replaced Arduino sections with Renesas textile sensor
+// Everything is working the same plu textile sensor input
+// When system is ready, CartTool moves forward until sensor input
+// Likely need to add threshold measuring (will change when attached to robot and tms)
+//
 
 using System;
 using System.Collections.Generic;
@@ -149,9 +155,12 @@ namespace NasionXYZ
                         //xyzsim.ReadPos();
                     }
 
-                    if (!moving)
+                    if (!ready)
                     {
                         SendCommand("ALIVEJOG 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0");
+                    }
+                    if (!moving)
+                    {
                         XYZsim obj = new XYZsim();
                         obj.ReadPos();
                         //obj.CheckPos();
@@ -159,7 +168,7 @@ namespace NasionXYZ
 
                     else
                     {
-                        SendCommand("ALIVEJOG 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0");
+                        //SendCommand("ALIVEJOG 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0");
                     }
 
 
@@ -596,12 +605,12 @@ namespace NasionXYZ
 
         private static void MoveCartTool(double x)
         {
-            SendCommand("CMD Active true");
-            SendCommand("CMD MotionTypeCartTool");
+            //SendCommand("CMD Active true");
+            //SendCommand("CMD MotionTypeCartTool");
             string moveCommand = $"ALIVEJOG 0.0 0.0 {x} 0.0 0.0 0.0 0.0 0.0 0.0";
             SendCommand(moveCommand);
             //moving = true; // Mark as moving when a move command is sent
-            Console.WriteLine(moveCommand);
+            //Console.WriteLine(moveCommand);
             //Console.WriteLine(moving);
 
         }
@@ -611,7 +620,7 @@ namespace NasionXYZ
             string fullCommand = $"CRISTART 0 {command} CRIEND\n";
             byte[] data = Encoding.ASCII.GetBytes(fullCommand);
             stream?.Write(data, 0, data.Length);
-            //Console.WriteLine(fullCommand);
+            Console.WriteLine(fullCommand);
         }
 
         public void ReadPos()
@@ -887,6 +896,8 @@ namespace NasionXYZ
                 ready = true;
                 moving = true;
                 Console.WriteLine("System is ready.");
+                SendCommand("CMD Active true");
+                SendCommand("CMD MotionTypeCartTool");
                 //TextileSensorCommunication();
                 //sensorThread = new Thread(new ThreadStart(TextileSensorCommunication));
                 //sensorThread.Start();
