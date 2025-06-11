@@ -15,7 +15,7 @@
 //
 // May 1, 2025:
 // Replaced Arduino sections with Renesas textile sensor
-// Everything is working the same plu textile sensor input
+// Everything is working the same plus textile sensor input
 // When system is ready, CartTool moves forward until sensor input
 // Likely need to add threshold measuring (will change when attached to robot and tms)
 //
@@ -627,35 +627,7 @@ namespace NasionXYZ
                 }
             }
 
-            //if (arduinoPort != null)
-            //{
-            //    string inData = arduinoPort.ReadLine().Trim(); // Read a line of data from Arduino
-            //    if (ready) {
-            //        // Update current command based on Arduino input
-            //        if (inData == "0")
-            //        {
-            //            zMotion = 10;
-            //        }
-            //        else if (inData == "2")
-            //        {
-            //            zMotion = -10;
-            //        }
-            //        else
-            //        {
-            //            zMotion = 0;
-            //        }
-
-            //        MoveCartTool(zMotion);
-            //    }
-
-            //    if (inData != previousInData) //add condition that if !moving for 3 seconds, proceed
-            //    {
-            //        Console.WriteLine("Data Received from Arduino: " + inData);
-            //        previousInData = inData;
-
-
-            //    }
-            //}
+           
         }
 
         private static void SendCoordinatesToIrc(double x, double y, double z, double C)
