@@ -68,7 +68,7 @@ namespace MainSystem
                 using (var frames = pipeline.WaitForFrames())
                 {
                     if (frames == null) { Console.WriteLine("Frames null"); continue; }
-                    
+
                     using (var colorFrame = frames.ColorFrame)
                     using (var depthFrame = frames.DepthFrame)
                     {
@@ -142,7 +142,9 @@ namespace MainSystem
 
                                             double adjustedX = Math.Round(Map(target3D[0], -2.5, 3, 200, 800), 0);
                                             double adjustedY = Math.Round(Map(target3D[2], 0, 0, 0, 0), 0); // optional
-                                            double adjustedZ = Math.Round(Map(target3D[1], 3.0, -3.0, 100, 600), 0);
+                                            double adjustedZ = Math.Round(Map(target3D[1], 3.0, -3.0, -70, 670), 0);
+
+                                            Cv2.Circle(colorMat, new OpenCvSharp.Point(targetX, targetY), 5, Scalar.Blue, -1);
 
                                             TargetComputed?.Invoke(this, new TargetEventArgs(adjustedX, adjustedY, adjustedZ, targetAngle, (int)targetX, (int)targetY));
                                             //Console.WriteLine(adjustedX);
@@ -242,7 +244,7 @@ namespace MainSystem
         public void EnableC3(bool enable = true)
         {
             c3Enabled = enable;
-            
+
         }
         private float[] DeprojectPixelToPoint(Intrinsics intrinsics, float[] pixel, float depth)
         {

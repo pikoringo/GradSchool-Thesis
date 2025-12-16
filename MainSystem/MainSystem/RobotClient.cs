@@ -19,7 +19,7 @@ namespace MainSystem
         private Thread commThread;
         private Thread writeThread;
 
-        public bool flagHideAliveMessages = true; 
+        public bool flagHideAliveMessages = true;
         private bool flagStopRequest = false;
         private bool flagThreadReadRunning = false;
         private bool flagConnected = false;
@@ -152,7 +152,7 @@ namespace MainSystem
                     Thread.Sleep(100);
                 }
             }
-            
+
             flagThreadReadRunning = false;
         }
 
@@ -209,7 +209,7 @@ namespace MainSystem
 
             //moving = false; // update with your own motion detection logic
             CheckPos();
-            
+
 
             PositionUpdated?.Invoke(posJointsCurrent, posCartesian);
         }
@@ -261,7 +261,7 @@ namespace MainSystem
             if (!tcpClient.Connected || stream == null) return;
             string message = $"CRISTART 0 {cmd} CRIEND\n";
             stream.Write(Encoding.ASCII.GetBytes(message), 0, message.Length);
-            
+
             if (!hideAlive)
             {
                 Console.WriteLine(message);
@@ -295,9 +295,10 @@ namespace MainSystem
         {
             if (goforward)
             {
-                    SendCommand("CMD MotionTypeCartTool");
-                    jogValues[2] = 10.0;
-                    SetJogValues(jogValues);
+                SendCommand("CMD MotionTypeCartTool");
+                //jogValues[2] = 10.0;
+                jogValues[2] = Math.Max(jogValues[2] + 10.0, 40.0);
+                SetJogValues(jogValues);
             }
         }
         public void Stop()

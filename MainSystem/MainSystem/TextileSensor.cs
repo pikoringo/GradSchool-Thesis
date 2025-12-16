@@ -9,6 +9,8 @@ namespace MainSystem
     {
         private SerialPort serialPort;
         private System.Timers.Timer requestTimer;
+        private RobotClient robotClient;
+        private Form1 form;
 
         private int baselineSamples = 50;
         private int baselineCount = 0;
@@ -21,10 +23,10 @@ namespace MainSystem
         private double tiltTolerance = 0.1;
 
         //Event to send updates to Form1
-        public event Action<double, double, double, bool> SensorDataUpdated;
+        public event Action<double, double, double, double, double, double, double, bool> SensorDataUpdated;
         public bool IsRunning { get; private set; } = false;
 
-        public void Start(string portName = "COM4", int baudRate = 38400)
+        public void Start(string portName = "COM3", int baudRate = 38400)
         {
             try
             {
@@ -87,6 +89,7 @@ namespace MainSystem
 
                     if (!baselineReady)
                     {
+                        //form.textBoxLogMessages.AppendText("Sensors Calibrating" + Environment.NewLine);
                         baselineCh0 += ts0;
                         baselineCh1 += ts1;
                         baselineCount++;
@@ -105,19 +108,19 @@ namespace MainSystem
                         double adjustedCh1 = Math.Max(0, ts1 - baselineCh1);
                         double totalLoad = adjustedCh0 + adjustedCh1;
 
-                        if (totalLoad > 500)
-                        {
-                            normCh0 = adjustedCh0 / totalLoad;
-                            normCh1 = adjustedCh1 / totalLoad;
-                        }
-                        else
-                        {
-                            normCh0 = 0;
-                            normCh1 = 0;
-                        }
+                        //if (totalLoad > 500)
+                        //{
+                        normCh0 = adjustedCh0 / totalLoad;
+                        normCh1 = adjustedCh1 / totalLoad;
+                        //}
+                        //else
+                        //{
+                        //    normCh0 = 0;
+                        //    normCh1 = 0;
+                        //}
 
                         //Raise event for Form1
-                        SensorDataUpdated?.Invoke(normCh0, normCh1, totalLoad, baselineReady);
+                        SensorDataUpdated?.Invoke(ts0, ts1, normCh0, normCh1, totalLoad, baselineCh0, baselineCh1, baselineReady);
                     }
                 }
             }
