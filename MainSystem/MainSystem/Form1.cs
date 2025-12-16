@@ -26,9 +26,11 @@ namespace MainSystem
         private RobotClient robotClient;
         private static NetworkStream stream;
         private static Thread tcpThread;
+        public bool connected = false;
         private static bool running = true;
         private static bool moving = false;
         private static bool goforward = false;
+        private static bool moveTo45 = false;
         public static bool load = false;
         // Variable to track the last time coordinates were sent
         private DateTime lastSendTime = DateTime.Now;
@@ -43,13 +45,15 @@ namespace MainSystem
         private static double targetY = double.NaN;
         private static double targetZ = double.NaN;
         private static double targetAngle = double.NaN;
-        private static double tiltTolerance = 0.1; // Allowable deviation from 0.5 (10%) for even load
+        private static double tiltTolerance = 0.15; // Allowable deviation from 0.5 (10%) for even load
         private double[] jogValues = new double[9]; // store current jog values for 9 joints
 
+        private bool displayPaused = false;
 
         public Form1()
         {
             InitializeComponent();
+
         }
         private void Form1_Load_1(object sender, EventArgs e)
         {
@@ -78,7 +82,7 @@ namespace MainSystem
             //Initialize sensors
             sensor = new TextileSensor();
             sensor.SensorDataUpdated += Sensor_SensorDataUpdated;
-            sensor.Start("COM4", 38400);
+            sensor.Start("COM3", 38400);
 
         }
         private void Camera_FrameReady(Bitmap frame)
@@ -102,7 +106,7 @@ namespace MainSystem
         {
             if (camera != null)
             {
-                string predictorPath = @"C:\Users\Rin\source\repos\GradSchool\MainSystem\shape_predictor_68_face_landmarks.dat";
+                string predictorPath = @"D:\MainSystem\shape_predictor_68_face_landmarks.dat";
                 camera.Start(predictorPath);
             }
             else
@@ -145,6 +149,7 @@ namespace MainSystem
             tcpThread = new Thread(() => InitializeRobotClient(IPAddress, Port));
             tcpThread.Start();
 
+
             if (robotClient != null)
             {
                 MessageBox.Show("Already connected!");
@@ -162,6 +167,7 @@ namespace MainSystem
                 this.Invoke((MethodInvoker)delegate
                 {
                     labelConnectionStatus.Text = $"Connected to {ip}";
+                    connected = true;
                 });
 
                 // Send initial setup commands
@@ -176,7 +182,7 @@ namespace MainSystem
                 MessageBox.Show($"Connection failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        
+
         private void buttonC3Localization_Click(object sender, EventArgs e)
         {
             locateC3 = true; // Enable C3 detection and overlay
@@ -225,23 +231,29 @@ namespace MainSystem
                         labelTargetAngle.Text = $"θ: {lastAngle:F2}";
                     }
                 }
-                
+
             }));
         }
 
-        private void Sensor_SensorDataUpdated(double normCh0, double normCh1, double totalLoad, bool baselineReady)
+        private void Sensor_SensorDataUpdated(double adjCh0, double adjCh1, double normCh0, double normCh1, double totalLoad, double blCh0, double blCh1, bool baselineReady)
         {
+            if (displayPaused) return; // <-- ignore updates when paused
+
             this.Invoke((Action)(() =>
             {
                 //labelSensorData.Text = $"Ch0: {normCh0:F2}, Ch1: {normCh1:F2}";
                 labelSensorStatus.Text = baselineReady ? "Calibrated!" : "Collecting Baseline...";
-                labelNormCh0.Text = $"NormCh0: {normCh0}";
-                labelNormCh1.Text = $"NormCh1: {normCh1}";
+                labelBaseLineCh0.Text = $"BLCh0: {blCh0}";
+                labelBaseLineCh1.Text = $"BLCh1: {blCh1}";
+                labelNormCh0.Text = $"NrmCh0: {normCh0}";
+                labelNormCh1.Text = $"NrmCh1: {normCh1}";
+                labelAdjCh0.Text = $"AdjCh0: {adjCh0}";
+                labelAdjCh1.Text = $"AdjCh1: {adjCh1}";
 
-                if (totalLoad > 500)
+                if (totalLoad > 200)
                 {
                     double expected = 0.5;
-                    robotClient.Stop();
+                    if (connected) { robotClient.Stop(); }
 
                     if (Math.Abs(normCh0 - expected) > tiltTolerance)
                     {
@@ -262,7 +274,7 @@ namespace MainSystem
                 else
                 {
                     labelLoadStatus.Text = "No Load";
-                    robotClient.GoForward();
+                    //if (connected) { robotClient.GoForward(); }
                 }
             }));
         }
@@ -281,6 +293,16 @@ namespace MainSystem
                 // Cartesian
                 string posString = "Position Cart:\n" + string.Join("\n", robotClient.posCartesian.Take(6).Select(v => v.ToString("0.0")));
                 labelPositionCart.Text = posString;
+                double diff = Math.Abs(robotClient.posJointsCurrent[4] + 45);
+                Console.WriteLine(diff);
+                if (moveTo45 && diff < 0.5)
+                {
+                    //Console.WriteLine("hello!");
+                    robotClient.SendCommand("CMD MotionTypeJoint");
+                    jogValues[4] = 0.0;
+                    robotClient.SetJogValues(jogValues);
+                    moveTo45 = false;
+                }
             });
         }
         private void buttonDisconnect_Click(object sender, EventArgs e)
@@ -293,6 +315,7 @@ namespace MainSystem
                     this.Invoke((MethodInvoker)delegate
                     {
                         labelConnectionStatus.Text = "Disconnected";
+                        connected = false;
                         //labelStatus.Text = "Stopped";
                     });
                 }
@@ -364,6 +387,28 @@ namespace MainSystem
             robotClient.SendCommand("CMD MotionTypeCartTool");
             jogValues[4] = Math.Max(jogValues[4] + 10.0, -100.0);
             robotClient.SetJogValues(jogValues);
+        }
+
+        private void button45Angle_Click(object sender, EventArgs e)
+        {
+            moveTo45 = true;
+            if (robotClient.posJointsCurrent[4] > -45)
+            {
+                robotClient.SendCommand("CMD MotionTypeJoint");
+                jogValues[4] = Math.Max(jogValues[4] - 2.0, -100.0);
+                robotClient.SetJogValues(jogValues);
+            }
+            else if (robotClient.posJointsCurrent[4] < -45)
+            {
+                robotClient.SendCommand("CMD MotionTypeJoint");
+                jogValues[4] = Math.Max(jogValues[4] + 2.0, -100.0);
+                robotClient.SetJogValues(jogValues);
+            }
+        }
+
+        private void buttonPauseReading_Click(object sender, EventArgs e)
+        {
+            displayPaused = !displayPaused; // toggle
         }
     }
 }

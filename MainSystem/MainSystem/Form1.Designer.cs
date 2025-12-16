@@ -37,6 +37,7 @@
             this.textBoxPort = new System.Windows.Forms.NumericUpDown();
             this.tabCamera = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.buttonSendC3 = new System.Windows.Forms.Button();
             this.labelTargetAngle = new System.Windows.Forms.Label();
             this.labelTargetZ = new System.Windows.Forms.Label();
             this.labelTargetY = new System.Windows.Forms.Label();
@@ -47,25 +48,30 @@
             this.buttonStartCamera = new System.Windows.Forms.Button();
             this.pictureBoxCamera = new System.Windows.Forms.PictureBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.button45Angle = new System.Windows.Forms.Button();
+            this.buttonJogBPlus = new System.Windows.Forms.Button();
+            this.buttonJogBMinus = new System.Windows.Forms.Button();
+            this.label6 = new System.Windows.Forms.Label();
+            this.buttonJogZPlus = new System.Windows.Forms.Button();
+            this.buttonJogZMinus = new System.Windows.Forms.Button();
+            this.label5 = new System.Windows.Forms.Label();
             this.buttonA5Plus = new System.Windows.Forms.Button();
             this.buttonA5Minus = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.labelPositionCart = new System.Windows.Forms.Label();
             this.labelPositionJointsCurrent = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.labelSensorStatus = new System.Windows.Forms.Label();
-            this.labelLoadStatus = new System.Windows.Forms.Label();
-            this.labelNormCh0 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.labelNormCh1 = new System.Windows.Forms.Label();
-            this.buttonSendC3 = new System.Windows.Forms.Button();
             this.textBoxLogMessages = new System.Windows.Forms.TextBox();
-            this.buttonJogZPlus = new System.Windows.Forms.Button();
-            this.buttonJogZMinus = new System.Windows.Forms.Button();
-            this.label5 = new System.Windows.Forms.Label();
-            this.buttonJogBPlus = new System.Windows.Forms.Button();
-            this.buttonJogBMinus = new System.Windows.Forms.Button();
-            this.label6 = new System.Windows.Forms.Label();
+            this.buttonPauseReading = new System.Windows.Forms.Button();
+            this.labelBaseLineCh1 = new System.Windows.Forms.Label();
+            this.labelBaseLineCh0 = new System.Windows.Forms.Label();
+            this.labelNormCh1 = new System.Windows.Forms.Label();
+            this.labelAdjCh1 = new System.Windows.Forms.Label();
+            this.labelNormCh0 = new System.Windows.Forms.Label();
+            this.labelAdjCh0 = new System.Windows.Forms.Label();
+            this.labelLoadStatus = new System.Windows.Forms.Label();
+            this.labelSensorStatus = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.textBoxPort)).BeginInit();
             this.tabCamera.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -157,7 +163,7 @@
             this.tabCamera.Location = new System.Drawing.Point(220, 12);
             this.tabCamera.Name = "tabCamera";
             this.tabCamera.SelectedIndex = 0;
-            this.tabCamera.Size = new System.Drawing.Size(798, 472);
+            this.tabCamera.Size = new System.Drawing.Size(1081, 630);
             this.tabCamera.TabIndex = 8;
             // 
             // tabPage1
@@ -175,15 +181,25 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 31);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(790, 437);
+            this.tabPage1.Size = new System.Drawing.Size(1073, 595);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Camera";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
+            // buttonSendC3
+            // 
+            this.buttonSendC3.Location = new System.Drawing.Point(906, 146);
+            this.buttonSendC3.Name = "buttonSendC3";
+            this.buttonSendC3.Size = new System.Drawing.Size(150, 36);
+            this.buttonSendC3.TabIndex = 13;
+            this.buttonSendC3.Text = "Go To Target";
+            this.buttonSendC3.UseVisualStyleBackColor = true;
+            this.buttonSendC3.Click += new System.EventHandler(this.buttonSendC3_Click);
+            // 
             // labelTargetAngle
             // 
             this.labelTargetAngle.AutoSize = true;
-            this.labelTargetAngle.Location = new System.Drawing.Point(671, 311);
+            this.labelTargetAngle.Location = new System.Drawing.Point(943, 322);
             this.labelTargetAngle.Name = "labelTargetAngle";
             this.labelTargetAngle.Size = new System.Drawing.Size(0, 21);
             this.labelTargetAngle.TabIndex = 12;
@@ -191,7 +207,7 @@
             // labelTargetZ
             // 
             this.labelTargetZ.AutoSize = true;
-            this.labelTargetZ.Location = new System.Drawing.Point(671, 264);
+            this.labelTargetZ.Location = new System.Drawing.Point(943, 275);
             this.labelTargetZ.Name = "labelTargetZ";
             this.labelTargetZ.Size = new System.Drawing.Size(0, 21);
             this.labelTargetZ.TabIndex = 10;
@@ -199,7 +215,7 @@
             // labelTargetY
             // 
             this.labelTargetY.AutoSize = true;
-            this.labelTargetY.Location = new System.Drawing.Point(671, 234);
+            this.labelTargetY.Location = new System.Drawing.Point(943, 245);
             this.labelTargetY.Name = "labelTargetY";
             this.labelTargetY.Size = new System.Drawing.Size(0, 21);
             this.labelTargetY.TabIndex = 9;
@@ -207,7 +223,7 @@
             // labelTargetX
             // 
             this.labelTargetX.AutoSize = true;
-            this.labelTargetX.Location = new System.Drawing.Point(671, 204);
+            this.labelTargetX.Location = new System.Drawing.Point(943, 215);
             this.labelTargetX.Name = "labelTargetX";
             this.labelTargetX.Size = new System.Drawing.Size(0, 21);
             this.labelTargetX.TabIndex = 8;
@@ -215,7 +231,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(630, 174);
+            this.label3.Location = new System.Drawing.Point(902, 185);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(123, 21);
             this.label3.TabIndex = 4;
@@ -223,7 +239,7 @@
             // 
             // buttonC3Localization
             // 
-            this.buttonC3Localization.Location = new System.Drawing.Point(634, 95);
+            this.buttonC3Localization.Location = new System.Drawing.Point(906, 106);
             this.buttonC3Localization.Name = "buttonC3Localization";
             this.buttonC3Localization.Size = new System.Drawing.Size(150, 34);
             this.buttonC3Localization.TabIndex = 3;
@@ -233,7 +249,7 @@
             // 
             // buttonStopCamera
             // 
-            this.buttonStopCamera.Location = new System.Drawing.Point(634, 45);
+            this.buttonStopCamera.Location = new System.Drawing.Point(906, 56);
             this.buttonStopCamera.Name = "buttonStopCamera";
             this.buttonStopCamera.Size = new System.Drawing.Size(150, 32);
             this.buttonStopCamera.TabIndex = 2;
@@ -243,7 +259,7 @@
             // 
             // buttonStartCamera
             // 
-            this.buttonStartCamera.Location = new System.Drawing.Point(634, 6);
+            this.buttonStartCamera.Location = new System.Drawing.Point(906, 17);
             this.buttonStartCamera.Name = "buttonStartCamera";
             this.buttonStartCamera.Size = new System.Drawing.Size(150, 33);
             this.buttonStartCamera.TabIndex = 1;
@@ -256,13 +272,14 @@
             this.pictureBoxCamera.Dock = System.Windows.Forms.DockStyle.Left;
             this.pictureBoxCamera.Location = new System.Drawing.Point(3, 3);
             this.pictureBoxCamera.Name = "pictureBoxCamera";
-            this.pictureBoxCamera.Size = new System.Drawing.Size(625, 431);
+            this.pictureBoxCamera.Size = new System.Drawing.Size(893, 589);
             this.pictureBoxCamera.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBoxCamera.TabIndex = 0;
             this.pictureBoxCamera.TabStop = false;
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.button45Angle);
             this.tabPage2.Controls.Add(this.buttonJogBPlus);
             this.tabPage2.Controls.Add(this.buttonJogBMinus);
             this.tabPage2.Controls.Add(this.label6);
@@ -277,10 +294,83 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 31);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(790, 437);
+            this.tabPage2.Size = new System.Drawing.Size(1073, 595);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Manual Control";
             this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // button45Angle
+            // 
+            this.button45Angle.Location = new System.Drawing.Point(757, 48);
+            this.button45Angle.Name = "button45Angle";
+            this.button45Angle.Size = new System.Drawing.Size(153, 37);
+            this.button45Angle.TabIndex = 7;
+            this.button45Angle.Text = "Move to 45°";
+            this.button45Angle.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button45Angle.UseVisualStyleBackColor = true;
+            this.button45Angle.Click += new System.EventHandler(this.button45Angle_Click);
+            // 
+            // buttonJogBPlus
+            // 
+            this.buttonJogBPlus.Location = new System.Drawing.Point(652, 175);
+            this.buttonJogBPlus.Name = "buttonJogBPlus";
+            this.buttonJogBPlus.Size = new System.Drawing.Size(67, 37);
+            this.buttonJogBPlus.TabIndex = 11;
+            this.buttonJogBPlus.Text = "+";
+            this.buttonJogBPlus.UseVisualStyleBackColor = true;
+            this.buttonJogBPlus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogBPlus_MouseDown);
+            this.buttonJogBPlus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonA5Minus_MouseUp);
+            // 
+            // buttonJogBMinus
+            // 
+            this.buttonJogBMinus.Location = new System.Drawing.Point(568, 175);
+            this.buttonJogBMinus.Name = "buttonJogBMinus";
+            this.buttonJogBMinus.Size = new System.Drawing.Size(67, 37);
+            this.buttonJogBMinus.TabIndex = 10;
+            this.buttonJogBMinus.Text = "-";
+            this.buttonJogBMinus.UseVisualStyleBackColor = true;
+            this.buttonJogBMinus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogBMinus_MouseDown);
+            this.buttonJogBMinus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonA5Minus_MouseUp);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(456, 183);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(96, 21);
+            this.label6.TabIndex = 9;
+            this.label6.Text = "Tilt Angle:";
+            // 
+            // buttonJogZPlus
+            // 
+            this.buttonJogZPlus.Location = new System.Drawing.Point(652, 111);
+            this.buttonJogZPlus.Name = "buttonJogZPlus";
+            this.buttonJogZPlus.Size = new System.Drawing.Size(67, 37);
+            this.buttonJogZPlus.TabIndex = 8;
+            this.buttonJogZPlus.Text = "+";
+            this.buttonJogZPlus.UseVisualStyleBackColor = true;
+            this.buttonJogZPlus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogZPlus_MouseDown);
+            this.buttonJogZPlus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseUp);
+            // 
+            // buttonJogZMinus
+            // 
+            this.buttonJogZMinus.Location = new System.Drawing.Point(568, 111);
+            this.buttonJogZMinus.Name = "buttonJogZMinus";
+            this.buttonJogZMinus.Size = new System.Drawing.Size(67, 37);
+            this.buttonJogZMinus.TabIndex = 7;
+            this.buttonJogZMinus.Text = "-";
+            this.buttonJogZMinus.UseVisualStyleBackColor = true;
+            this.buttonJogZMinus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseDown);
+            this.buttonJogZMinus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseUp);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(412, 119);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(140, 21);
+            this.label5.TabIndex = 6;
+            this.label5.Text = "Forward/Back:";
             // 
             // buttonA5Plus
             // 
@@ -347,140 +437,118 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Remote Control";
             // 
-            // labelSensorStatus
-            // 
-            this.labelSensorStatus.AutoSize = true;
-            this.labelSensorStatus.Location = new System.Drawing.Point(18, 34);
-            this.labelSensorStatus.Name = "labelSensorStatus";
-            this.labelSensorStatus.Size = new System.Drawing.Size(113, 21);
-            this.labelSensorStatus.TabIndex = 10;
-            this.labelSensorStatus.Text = "Calibrating...";
-            // 
-            // labelLoadStatus
-            // 
-            this.labelLoadStatus.AutoSize = true;
-            this.labelLoadStatus.Location = new System.Drawing.Point(18, 64);
-            this.labelLoadStatus.Name = "labelLoadStatus";
-            this.labelLoadStatus.Size = new System.Drawing.Size(82, 21);
-            this.labelLoadStatus.TabIndex = 11;
-            this.labelLoadStatus.Text = "No Load";
-            // 
-            // labelNormCh0
-            // 
-            this.labelNormCh0.AutoSize = true;
-            this.labelNormCh0.Location = new System.Drawing.Point(18, 94);
-            this.labelNormCh0.Name = "labelNormCh0";
-            this.labelNormCh0.Size = new System.Drawing.Size(96, 21);
-            this.labelNormCh0.TabIndex = 12;
-            this.labelNormCh0.Text = "NormCh0:";
-            // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.buttonPauseReading);
+            this.groupBox2.Controls.Add(this.labelBaseLineCh1);
+            this.groupBox2.Controls.Add(this.labelBaseLineCh0);
             this.groupBox2.Controls.Add(this.labelNormCh1);
+            this.groupBox2.Controls.Add(this.labelAdjCh1);
             this.groupBox2.Controls.Add(this.labelNormCh0);
+            this.groupBox2.Controls.Add(this.labelAdjCh0);
             this.groupBox2.Controls.Add(this.labelLoadStatus);
             this.groupBox2.Controls.Add(this.labelSensorStatus);
             this.groupBox2.Location = new System.Drawing.Point(12, 299);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(196, 181);
+            this.groupBox2.Size = new System.Drawing.Size(196, 339);
             this.groupBox2.TabIndex = 13;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Sensors";
             // 
-            // labelNormCh1
-            // 
-            this.labelNormCh1.AutoSize = true;
-            this.labelNormCh1.Location = new System.Drawing.Point(18, 126);
-            this.labelNormCh1.Name = "labelNormCh1";
-            this.labelNormCh1.Size = new System.Drawing.Size(96, 21);
-            this.labelNormCh1.TabIndex = 13;
-            this.labelNormCh1.Text = "NormCh1:";
-            // 
-            // buttonSendC3
-            // 
-            this.buttonSendC3.Location = new System.Drawing.Point(634, 135);
-            this.buttonSendC3.Name = "buttonSendC3";
-            this.buttonSendC3.Size = new System.Drawing.Size(150, 36);
-            this.buttonSendC3.TabIndex = 13;
-            this.buttonSendC3.Text = "Go To Target";
-            this.buttonSendC3.UseVisualStyleBackColor = true;
-            this.buttonSendC3.Click += new System.EventHandler(this.buttonSendC3_Click);
-            // 
             // textBoxLogMessages
             // 
-            this.textBoxLogMessages.Location = new System.Drawing.Point(12, 490);
+            this.textBoxLogMessages.Location = new System.Drawing.Point(12, 673);
             this.textBoxLogMessages.Multiline = true;
             this.textBoxLogMessages.Name = "textBoxLogMessages";
             this.textBoxLogMessages.Size = new System.Drawing.Size(1006, 219);
             this.textBoxLogMessages.TabIndex = 7;
             // 
-            // buttonJogZPlus
+            // buttonPauseReading
             // 
-            this.buttonJogZPlus.Location = new System.Drawing.Point(652, 111);
-            this.buttonJogZPlus.Name = "buttonJogZPlus";
-            this.buttonJogZPlus.Size = new System.Drawing.Size(67, 37);
-            this.buttonJogZPlus.TabIndex = 8;
-            this.buttonJogZPlus.Text = "+";
-            this.buttonJogZPlus.UseVisualStyleBackColor = true;
-            this.buttonJogZPlus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogZPlus_MouseDown);
-            this.buttonJogZPlus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseUp);
+            this.buttonPauseReading.Location = new System.Drawing.Point(34, 281);
+            this.buttonPauseReading.Name = "buttonPauseReading";
+            this.buttonPauseReading.Size = new System.Drawing.Size(136, 33);
+            this.buttonPauseReading.TabIndex = 27;
+            this.buttonPauseReading.Text = "Pause";
+            this.buttonPauseReading.UseVisualStyleBackColor = true;
             // 
-            // buttonJogZMinus
+            // labelBaseLineCh1
             // 
-            this.buttonJogZMinus.Location = new System.Drawing.Point(568, 111);
-            this.buttonJogZMinus.Name = "buttonJogZMinus";
-            this.buttonJogZMinus.Size = new System.Drawing.Size(67, 37);
-            this.buttonJogZMinus.TabIndex = 7;
-            this.buttonJogZMinus.Text = "-";
-            this.buttonJogZMinus.UseVisualStyleBackColor = true;
-            this.buttonJogZMinus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseDown);
-            this.buttonJogZMinus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonJogZMinus_MouseUp);
+            this.labelBaseLineCh1.AutoSize = true;
+            this.labelBaseLineCh1.Location = new System.Drawing.Point(27, 116);
+            this.labelBaseLineCh1.Name = "labelBaseLineCh1";
+            this.labelBaseLineCh1.Size = new System.Drawing.Size(74, 21);
+            this.labelBaseLineCh1.TabIndex = 26;
+            this.labelBaseLineCh1.Text = "BLCh1:";
             // 
-            // label5
+            // labelBaseLineCh0
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(412, 119);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(140, 21);
-            this.label5.TabIndex = 6;
-            this.label5.Text = "Forward/Back:";
+            this.labelBaseLineCh0.AutoSize = true;
+            this.labelBaseLineCh0.Location = new System.Drawing.Point(27, 84);
+            this.labelBaseLineCh0.Name = "labelBaseLineCh0";
+            this.labelBaseLineCh0.Size = new System.Drawing.Size(74, 21);
+            this.labelBaseLineCh0.TabIndex = 25;
+            this.labelBaseLineCh0.Text = "BLCh0:";
             // 
-            // buttonJogBPlus
+            // labelNormCh1
             // 
-            this.buttonJogBPlus.Location = new System.Drawing.Point(652, 175);
-            this.buttonJogBPlus.Name = "buttonJogBPlus";
-            this.buttonJogBPlus.Size = new System.Drawing.Size(67, 37);
-            this.buttonJogBPlus.TabIndex = 11;
-            this.buttonJogBPlus.Text = "+";
-            this.buttonJogBPlus.UseVisualStyleBackColor = true;
-            this.buttonJogBPlus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogBPlus_MouseDown);
-            this.buttonJogBPlus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonA5Minus_MouseUp);
+            this.labelNormCh1.AutoSize = true;
+            this.labelNormCh1.Location = new System.Drawing.Point(27, 181);
+            this.labelNormCh1.Name = "labelNormCh1";
+            this.labelNormCh1.Size = new System.Drawing.Size(85, 21);
+            this.labelNormCh1.TabIndex = 22;
+            this.labelNormCh1.Text = "NrmCh1:";
             // 
-            // buttonJogBMinus
+            // labelAdjCh1
             // 
-            this.buttonJogBMinus.Location = new System.Drawing.Point(568, 175);
-            this.buttonJogBMinus.Name = "buttonJogBMinus";
-            this.buttonJogBMinus.Size = new System.Drawing.Size(67, 37);
-            this.buttonJogBMinus.TabIndex = 10;
-            this.buttonJogBMinus.Text = "-";
-            this.buttonJogBMinus.UseVisualStyleBackColor = true;
-            this.buttonJogBMinus.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonJogBMinus_MouseDown);
-            this.buttonJogBMinus.MouseUp += new System.Windows.Forms.MouseEventHandler(this.buttonA5Minus_MouseUp);
+            this.labelAdjCh1.AutoSize = true;
+            this.labelAdjCh1.Location = new System.Drawing.Point(27, 244);
+            this.labelAdjCh1.Name = "labelAdjCh1";
+            this.labelAdjCh1.Size = new System.Drawing.Size(78, 21);
+            this.labelAdjCh1.TabIndex = 24;
+            this.labelAdjCh1.Text = "AdjCh1:";
             // 
-            // label6
+            // labelNormCh0
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(456, 183);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(96, 21);
-            this.label6.TabIndex = 9;
-            this.label6.Text = "Tilt Angle:";
+            this.labelNormCh0.AutoSize = true;
+            this.labelNormCh0.Location = new System.Drawing.Point(27, 149);
+            this.labelNormCh0.Name = "labelNormCh0";
+            this.labelNormCh0.Size = new System.Drawing.Size(85, 21);
+            this.labelNormCh0.TabIndex = 21;
+            this.labelNormCh0.Text = "NrmCh0:";
+            // 
+            // labelAdjCh0
+            // 
+            this.labelAdjCh0.AutoSize = true;
+            this.labelAdjCh0.Location = new System.Drawing.Point(27, 211);
+            this.labelAdjCh0.Name = "labelAdjCh0";
+            this.labelAdjCh0.Size = new System.Drawing.Size(78, 21);
+            this.labelAdjCh0.TabIndex = 23;
+            this.labelAdjCh0.Text = "AdjCh0:";
+            // 
+            // labelLoadStatus
+            // 
+            this.labelLoadStatus.AutoSize = true;
+            this.labelLoadStatus.Location = new System.Drawing.Point(27, 54);
+            this.labelLoadStatus.Name = "labelLoadStatus";
+            this.labelLoadStatus.Size = new System.Drawing.Size(82, 21);
+            this.labelLoadStatus.TabIndex = 20;
+            this.labelLoadStatus.Text = "No Load";
+            // 
+            // labelSensorStatus
+            // 
+            this.labelSensorStatus.AutoSize = true;
+            this.labelSensorStatus.Location = new System.Drawing.Point(27, 24);
+            this.labelSensorStatus.Name = "labelSensorStatus";
+            this.labelSensorStatus.Size = new System.Drawing.Size(113, 21);
+            this.labelSensorStatus.TabIndex = 19;
+            this.labelSensorStatus.Text = "Calibrating...";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1030, 721);
+            this.ClientSize = new System.Drawing.Size(1329, 904);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.tabCamera);
@@ -527,11 +595,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label labelTargetAngle;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Label labelSensorStatus;
-        private System.Windows.Forms.Label labelLoadStatus;
-        private System.Windows.Forms.Label labelNormCh0;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Label labelNormCh1;
         private System.Windows.Forms.Label labelPositionCart;
         private System.Windows.Forms.Label labelPositionJointsCurrent;
         private System.Windows.Forms.Button buttonA5Minus;
@@ -545,6 +609,16 @@
         private System.Windows.Forms.Button buttonJogBPlus;
         private System.Windows.Forms.Button buttonJogBMinus;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button button45Angle;
+        private System.Windows.Forms.Button buttonPauseReading;
+        private System.Windows.Forms.Label labelBaseLineCh1;
+        private System.Windows.Forms.Label labelBaseLineCh0;
+        private System.Windows.Forms.Label labelNormCh1;
+        private System.Windows.Forms.Label labelAdjCh1;
+        private System.Windows.Forms.Label labelNormCh0;
+        private System.Windows.Forms.Label labelAdjCh0;
+        private System.Windows.Forms.Label labelLoadStatus;
+        private System.Windows.Forms.Label labelSensorStatus;
     }
 }
 
